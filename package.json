@@ -1,33 +1,29 @@
 {
   "name": "portfolio",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "start": "vite",
+    "build": "vite build",
+    "test": "vitest run"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
-  "dependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/compiler": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@angular/forms": "^21.2.0",
-    "@angular/platform-browser": "^21.2.0",
-    "@angular/router": "^21.2.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
-  },
   "devDependencies": {
-    "@angular/build": "^21.2.24",
-    "@angular/cli": "^21.2.24",
-    "@angular/compiler-cli": "^21.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^28.0.0",
-    "less": "^4.2.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
+    "vite": "^8.4.1",
     "vitest": "^4.0.8"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.23",
+    "@ui-sdk/react": "^0.1.0-beta.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
