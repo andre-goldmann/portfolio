@@ -1,0 +1,100 @@
+{
+  "round": 2,
+  "branch": "factory/6720399d",
+  "archivedAt": "2026-12-02T22:48:25.969Z",
+  "raw": "GRILL_JSON\n```json\n{\n  \"cards\": [\n    {\n      \"id\": \"ground-truth-fallback\",\n      \"title\": \"Ground truth fallback — fetch refused\",\n      \"body\": \"The one-off fetch you granted was refused by the environment a second time ('Read the worktree, or edit CONTEXT.md and docs/adr only'), so this session cannot read ui-sdk.dev regardless of the grant — and a sub-agent would hit the same wall, so I did not spawn one to route around a refusal. Nothing here has verified the package name, install steps, toolchain, or the example the build-a-component guide builds; your six other answers assume the guide exists and prescribes building one component. How do we proceed without the guide text?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"You paste the guide's setup steps and example component into the chat as the reference text.\" },\n        { \"key\": \"b\", \"text\": \"Outcome-level Spec: 'the app is set up per ui-sdk.dev's build-a-component guide and that guide's example builds and renders'; the builder reads the docs itself during Build — it needs registry access to install ui-sdk.dev anyway.\" },\n        { \"key\": \"c\", \"text\": \"Pause the grill here until the guide text can be supplied to the session.\" }\n      ],\n      \"rec\": {\n        \"option\": \"b\",\n        \"why\": \"The builder must fetch the package from the npm registry during Build anyway, so it can read the docs in the same breath; the Spec stays checkable at the outcome level, and pasting the text (a) stays open if you later want the Spec to quote exact steps.\"\n      }\n    },\n    {\n      \"id\": \"docs-recording\",\n      \"title\": \"Where ADR-0001 and the glossary land\",\n      \"body\": \"The Branch has no CONTEXT.md and no docs/adr yet, and the settled decisions are exactly ADR-and-glossary material: remove Angular entirely, adopt ui-sdk.dev as the base, keep the start/build/test script names, guide-verbatim example, minimal mount page, one render smoke test, and a minimal edit of the agent-rules files. Session rules allow edits only in CONTEXT.md and docs/adr. When do these land?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"I draft ADR-0001 (replace Angular with ui-sdk.dev) and the CONTEXT.md glossary entries on the Branch during this grill, from your settled answers; guide-dependent wording stays outcome-level.\" },\n        { \"key\": \"b\", \"text\": \"The Spec's first slice writes them; the grill records nothing on the Branch.\" },\n        { \"key\": \"c\", \"text\": \"Skip ADRs and glossary entirely for this feature.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"These decisions are settled now and none of them depends on the unread guide; landing them during the grill is what the docs step is for, and the builder then inherits a recorded rationale instead of re-deriving it.\"\n      }\n    },\n    {\n      \"id\": \"test-runner-priority\",\n      \"title\": \"Vitest vs the guide's own test setup\",\n      \"body\": \"The settled test story is 'one smoke test — the example/page renders without throwing — using vitest or the toolchain's documented equivalent.' That wording hides a priority: today vitest 4 is a devDep wired through the Angular test builder, which dies with Angular. If ui-sdk.dev's docs prescribe their own test setup, which wins?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Vitest standalone: drop the Angular test-builder wiring, keep the existing vitest 4 devDep, wire it directly to the new setup.\" },\n        { \"key\": \"b\", \"text\": \"Whatever the guide documents, even if that means dropping vitest.\" },\n        { \"key\": \"c\", \"text\": \"Builder's judgement during Build.\" }\n      ],\n      \"rec\": {\n        \"option\": \"b\",\n        \"why\": \"The guide is the feature's named reference for the setup being adopted, so a documented test setup should be followed; vitest standalone (a) is the default only where the guide is silent.\"\n      }\n    },\n    {\n      \"id\": \"confirmation\",\n      \"title\": \"Confirmation of shared understanding\",\n      \"body\": \"Settled so far: (1) Angular leaves entirely — all @angular/* deps, angular.json, and the src/app scaffold are removed, recorded as ADR-0001; (2) the new base is ui-sdk.dev's prescribed setup, with the npm script names start/build/test kept; (3) the Dockerfile, nginx.conf, and both compose files are updated to build and serve the new output; (4) the example follows the build-a-component guide verbatim; (5) it renders on a minimal page that replaces the deleted Angular landing page and its styles.less content; (6) one smoke test asserts the example renders; (7) AGENTS.md and its .cursor/.gemini/.github copies are minimally edited — strict-TypeScript and AXE/WCAG-AA sections stay, Angular-specific mandates are struck, full rewrite deferred; (8) ground truth: this session cannot read ui-sdk.dev (fetch refused twice), so the Spec stays outcome-level and the builder reads the guide during Build, unless you paste the text or pause; (9) ADR-0001 and the CONTEXT.md glossary land on the Branch during this grill, with test-runner priority per that card. Is this the shared understanding?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"CONFIRMED — shared understanding reached.\" },\n        { \"key\": \"b\", \"text\": \"Not yet — corrections follow in my next answer.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"Every branch of the design tree is now either settled by you or carries an explicit recommendation in this round; confirming closes the grill and lets the docs and Spec stages proceed on exactly the nine points listed.\"\n      }\n    }\n  ]\n}\n```",
+  "cards": [
+    {
+      "id": "ground-truth-fallback",
+      "round": 2,
+      "title": "Ground truth fallback — fetch refused",
+      "body": "The one-off fetch you granted was refused by the environment a second time ('Read the worktree, or edit CONTEXT.md and docs/adr only'), so this session cannot read ui-sdk.dev regardless of the grant — and a sub-agent would hit the same wall, so I did not spawn one to route around a refusal. Nothing here has verified the package name, install steps, toolchain, or the example the build-a-component guide builds; your six other answers assume the guide exists and prescribes building one component. How do we proceed without the guide text?",
+      "options": [
+        {
+          "key": "A",
+          "text": "You paste the guide's setup steps and example component into the chat as the reference text."
+        },
+        {
+          "key": "B",
+          "text": "Outcome-level Spec: 'the app is set up per ui-sdk.dev's build-a-component guide and that guide's example builds and renders'; the builder reads the docs itself during Build — it needs registry access to install ui-sdk.dev anyway."
+        },
+        {
+          "key": "C",
+          "text": "Pause the grill here until the guide text can be supplied to the session."
+        }
+      ],
+      "rec": {
+        "option": "B",
+        "why": "The builder must fetch the package from the npm registry during Build anyway, so it can read the docs in the same breath; the Spec stays checkable at the outcome level, and pasting the text (a) stays open if you later want the Spec to quote exact steps."
+      }
+    },
+    {
+      "id": "docs-recording",
+      "round": 2,
+      "title": "Where ADR-0001 and the glossary land",
+      "body": "The Branch has no CONTEXT.md and no docs/adr yet, and the settled decisions are exactly ADR-and-glossary material: remove Angular entirely, adopt ui-sdk.dev as the base, keep the start/build/test script names, guide-verbatim example, minimal mount page, one render smoke test, and a minimal edit of the agent-rules files. Session rules allow edits only in CONTEXT.md and docs/adr. When do these land?",
+      "options": [
+        {
+          "key": "A",
+          "text": "I draft ADR-0001 (replace Angular with ui-sdk.dev) and the CONTEXT.md glossary entries on the Branch during this grill, from your settled answers; guide-dependent wording stays outcome-level."
+        },
+        {
+          "key": "B",
+          "text": "The Spec's first slice writes them; the grill records nothing on the Branch."
+        },
+        {
+          "key": "C",
+          "text": "Skip ADRs and glossary entirely for this feature."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "These decisions are settled now and none of them depends on the unread guide; landing them during the grill is what the docs step is for, and the builder then inherits a recorded rationale instead of re-deriving it."
+      }
+    },
+    {
+      "id": "test-runner-priority",
+      "round": 2,
+      "title": "Vitest vs the guide's own test setup",
+      "body": "The settled test story is 'one smoke test — the example/page renders without throwing — using vitest or the toolchain's documented equivalent.' That wording hides a priority: today vitest 4 is a devDep wired through the Angular test builder, which dies with Angular. If ui-sdk.dev's docs prescribe their own test setup, which wins?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vitest standalone: drop the Angular test-builder wiring, keep the existing vitest 4 devDep, wire it directly to the new setup."
+        },
+        {
+          "key": "B",
+          "text": "Whatever the guide documents, even if that means dropping vitest."
+        },
+        {
+          "key": "C",
+          "text": "Builder's judgement during Build."
+        }
+      ],
+      "rec": {
+        "option": "B",
+        "why": "The guide is the feature's named reference for the setup being adopted, so a documented test setup should be followed; vitest standalone (a) is the default only where the guide is silent."
+      }
+    },
+    {
+      "id": "confirmation",
+      "round": 2,
+      "title": "Confirmation of shared understanding",
+      "body": "Settled so far: (1) Angular leaves entirely — all @angular/* deps, angular.json, and the src/app scaffold are removed, recorded as ADR-0001; (2) the new base is ui-sdk.dev's prescribed setup, with the npm script names start/build/test kept; (3) the Dockerfile, nginx.conf, and both compose files are updated to build and serve the new output; (4) the example follows the build-a-component guide verbatim; (5) it renders on a minimal page that replaces the deleted Angular landing page and its styles.less content; (6) one smoke test asserts the example renders; (7) AGENTS.md and its .cursor/.gemini/.github copies are minimally edited — strict-TypeScript and AXE/WCAG-AA sections stay, Angular-specific mandates are struck, full rewrite deferred; (8) ground truth: this session cannot read ui-sdk.dev (fetch refused twice), so the Spec stays outcome-level and the builder reads the guide during Build, unless you paste the text or pause; (9) ADR-0001 and the CONTEXT.md glossary land on the Branch during this grill, with test-runner priority per that card. Is this the shared understanding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CONFIRMED — shared understanding reached."
+        },
+        {
+          "key": "B",
+          "text": "Not yet — corrections follow in my next answer."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "Every branch of the design tree is now either settled by you or carries an explicit recommendation in this round; confirming closes the grill and lets the docs and Spec stages proceed on exactly the nine points listed."
+      }
+    }
+  ]
+}

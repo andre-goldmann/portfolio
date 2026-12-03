@@ -1,0 +1,176 @@
+{
+  "round": 1,
+  "branch": "factory/6720399d",
+  "archivedAt": "2026-12-02T22:46:01.943Z",
+  "raw": "GRILL_JSON\n```json\n{\n  \"cards\": [\n    {\n      \"id\": \"ui-sdk-ground-truth\",\n      \"title\": \"Ground truth for ui-sdk.dev\",\n      \"body\": \"The feature names https://ui-sdk.dev/ and its 'build a component' guide as the reference, but web access was declined in this session, and nothing in the worktree mentions ui-sdk (no package, no vendored docs, no notes). So the guide's actual content is unverified: its npm package name, the framework/rendering model it targets, its toolchain, and which component it builds. Every later decision (toolchain, example, tests) leans on that content. How should the factory get the guide's ground truth?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Grant this session a one-off web fetch of the two named pages (site + guide) so the grill and the Spec quote the real guide.\" },\n        { \"key\": \"b\", \"text\": \"You paste the guide's setup steps and example component into the chat as the reference text.\" },\n        { \"key\": \"c\", \"text\": \"Keep this session web-free; the Spec stays outcome-level ('the example per the published guide builds and renders') and the builder reads the docs itself during Build — it needs npm registry access anyway.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"Nearly every downstream question hangs off the guide's real content; guessing at an unread guide is how a Spec becomes unbuildable, and two page reads is the smallest fix. If web stays blocked, (c) is the safe fallback.\"\n      }\n    },\n    {\n      \"id\": \"replacement-scope\",\n      \"title\": \"What 'replace the Angular setup' means\",\n      \"body\": \"The repo today is an unmodified Angular 21 CLI starter ('portfolio'): @angular/* 21.2 deps, angular.json on @angular/build, the stock landing page in src/app, vitest wired through `ng test`, strict tsconfig, Less styling. Nothing custom exists yet. Does 'replace' mean Angular leaves the codebase entirely, or does it stay as the host that renders ui-sdk.dev components?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Remove Angular entirely — drop all @angular/* deps, angular.json, and the src/app scaffold; the app becomes the plain setup ui-sdk.dev's guide prescribes.\" },\n        { \"key\": \"b\", \"text\": \"Keep Angular as the host app; add ui-sdk.dev and render its example inside the Angular app; only the placeholder page content is replaced.\" },\n        { \"key\": \"c\", \"text\": \"Add ui-sdk.dev alongside Angular now and defer any removal.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"'Replace the angular setup by ui-sdk.dev' reads as full substitution, the starter has nothing custom to preserve, and removal is cheapest now; keeping a host framework would contradict the wording and leave two toolchains. This becomes ADR-0001 either way.\"\n      }\n    },\n    {\n      \"id\": \"toolchain-scripts\",\n      \"title\": \"New toolchain, script names, and deployment\",\n      \"body\": \"Whatever ui-sdk.dev's guide prescribes becomes the new base (npm stays the pinned packageManager). Today npm scripts are start/build/watch/test via @angular/build, and a Dockerfile + nginx (docker-compose.yml, nginx.conf) build and serve the static output. Should the feature leave the repo buildable and deployable end to end?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Adopt the guide's toolchain as-is; keep the npm script names start/build/test mapped to it; update Dockerfile/nginx/compose to build and serve the new output.\" },\n        { \"key\": \"b\", \"text\": \"Guide's toolchain for dev and build; Docker/nginx/compose stay untouched this feature and are fixed in a follow-up.\" },\n        { \"key\": \"c\", \"text\": \"Guide's toolchain, script names free to change, deployment out of scope.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"The Docker/nginx pipeline is part of the 'setup' being replaced — leaving it calling `ng build` ships a broken deploy path; keeping the script names preserves AGENTS.md instructions and reviewer muscle memory.\"\n      }\n    },\n    {\n      \"id\": \"example-component\",\n      \"title\": \"Which small example\",\n      \"body\": \"The feature says to follow https://ui-sdk.dev/docs/guides/build-a-component. The guide presumably builds one concrete component. How literally should the example follow it?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Follow the guide verbatim — build exactly the component it builds, rendered on the app's single page.\" },\n        { \"key\": \"b\", \"text\": \"Follow the guide's pattern but swap in portfolio-flavored content (e.g., a profile/intro card).\" },\n        { \"key\": \"c\", \"text\": \"Setup only: verify the toolchain renders a minimal hello-world and defer the component itself.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"The guide is the feature's named reference; verbatim fidelity makes the Spec checkable line by line and review trivial, while portfolio content is a creative decision better made as its own feature.\"\n      }\n    },\n    {\n      \"id\": \"page-fate\",\n      \"title\": \"Fate of the current page and scaffold assets\",\n      \"body\": \"src/app/app.html is the stock Angular landing page (logo, pill links, social icons) and styles.less carries its design tokens. After the replacement, what does the single page look like?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Delete the landing page and its styles; ship a minimal page whose only job is to mount the ui-sdk example.\" },\n        { \"key\": \"b\", \"text\": \"Keep a trimmed shell (title, one line of copy) and embed the example inside it.\" },\n        { \"key\": \"c\", \"text\": \"Keep the landing page's look and add the example as a new section.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"The landing page is placeholder, not portfolio content; a minimal host isolates the example and deletes the most dead code, while (c) contradicts a replacement.\"\n      }\n    },\n    {\n      \"id\": \"tests\",\n      \"title\": \"Test story after Angular leaves\",\n      \"body\": \"Today `ng test` runs vitest through the Angular builder and app.spec.ts is the stock starter spec — both die with Angular. What replaces them?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"One smoke test — the example/page renders without throwing — using vitest or the toolchain's documented equivalent.\" },\n        { \"key\": \"b\", \"text\": \"No tests this feature; the checkable outcome is a clean production build plus the visually verified rendered page.\" },\n        { \"key\": \"c\", \"text\": \"Render test plus an interaction test of the example component.\" }\n      ],\n      \"rec\": {\n        \"option\": \"a\",\n        \"why\": \"It keeps at least one outcome a test can fail ('the example renders') at the cost the 'small example' scope deserves; a build-only check can pass while the page renders nothing.\"\n      }\n    },\n    {\n      \"id\": \"agent-rules\",\n      \"title\": \"Carry-over of the repo's agent rules\",\n      \"body\": \"AGENTS.md (plus the .cursor/.gemini/.github copies) mandates Angular specifics — standalone components, signals, OnPush, NgOptimizedImage, Less — plus stack-neutral rules: strict TypeScript, no `any`, and accessibility (must pass AXE checks and WCAG AA). Once Angular is gone, the Angular mandates are dead letters. What happens to these files in this feature?\",\n      \"options\": [\n        { \"key\": \"a\", \"text\": \"Rewrite them to the new stack inside this feature, keeping strict-TS and the AXE/WCAG AA requirements unchanged.\" },\n        { \"key\": \"b\", \"text\": \"Leave them untouched this feature; the new ADR governs the stack change, and a rules rewrite is a follow-up.\" },\n        { \"key\": \"c\", \"text\": \"Minimal edit now: keep the TypeScript and accessibility sections, strike the Angular-specific sections; full rewrite later.\" }\n      ],\n      \"rec\": {\n        \"option\": \"b\",\n        \"why\": \"A faithful rewrite needs the new stack settled and read from the guide, which this feature only just establishes; the dead Angular rules mislead nothing this round, so the lean move is an ADR now and a rules rewrite as its own follow-up.\"\n      }\n    }\n  ]\n}\n```",
+  "cards": [
+    {
+      "id": "ui-sdk-ground-truth",
+      "round": 1,
+      "title": "Ground truth for ui-sdk.dev",
+      "body": "The feature names https://ui-sdk.dev/ and its 'build a component' guide as the reference, but web access was declined in this session, and nothing in the worktree mentions ui-sdk (no package, no vendored docs, no notes). So the guide's actual content is unverified: its npm package name, the framework/rendering model it targets, its toolchain, and which component it builds. Every later decision (toolchain, example, tests) leans on that content. How should the factory get the guide's ground truth?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grant this session a one-off web fetch of the two named pages (site + guide) so the grill and the Spec quote the real guide."
+        },
+        {
+          "key": "B",
+          "text": "You paste the guide's setup steps and example component into the chat as the reference text."
+        },
+        {
+          "key": "C",
+          "text": "Keep this session web-free; the Spec stays outcome-level ('the example per the published guide builds and renders') and the builder reads the docs itself during Build — it needs npm registry access anyway."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "Nearly every downstream question hangs off the guide's real content; guessing at an unread guide is how a Spec becomes unbuildable, and two page reads is the smallest fix. If web stays blocked, (c) is the safe fallback."
+      }
+    },
+    {
+      "id": "replacement-scope",
+      "round": 1,
+      "title": "What 'replace the Angular setup' means",
+      "body": "The repo today is an unmodified Angular 21 CLI starter ('portfolio'): @angular/* 21.2 deps, angular.json on @angular/build, the stock landing page in src/app, vitest wired through `ng test`, strict tsconfig, Less styling. Nothing custom exists yet. Does 'replace' mean Angular leaves the codebase entirely, or does it stay as the host that renders ui-sdk.dev components?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Remove Angular entirely — drop all @angular/* deps, angular.json, and the src/app scaffold; the app becomes the plain setup ui-sdk.dev's guide prescribes."
+        },
+        {
+          "key": "B",
+          "text": "Keep Angular as the host app; add ui-sdk.dev and render its example inside the Angular app; only the placeholder page content is replaced."
+        },
+        {
+          "key": "C",
+          "text": "Add ui-sdk.dev alongside Angular now and defer any removal."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "'Replace the angular setup by ui-sdk.dev' reads as full substitution, the starter has nothing custom to preserve, and removal is cheapest now; keeping a host framework would contradict the wording and leave two toolchains. This becomes ADR-0001 either way."
+      }
+    },
+    {
+      "id": "toolchain-scripts",
+      "round": 1,
+      "title": "New toolchain, script names, and deployment",
+      "body": "Whatever ui-sdk.dev's guide prescribes becomes the new base (npm stays the pinned packageManager). Today npm scripts are start/build/watch/test via @angular/build, and a Dockerfile + nginx (docker-compose.yml, nginx.conf) build and serve the static output. Should the feature leave the repo buildable and deployable end to end?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adopt the guide's toolchain as-is; keep the npm script names start/build/test mapped to it; update Dockerfile/nginx/compose to build and serve the new output."
+        },
+        {
+          "key": "B",
+          "text": "Guide's toolchain for dev and build; Docker/nginx/compose stay untouched this feature and are fixed in a follow-up."
+        },
+        {
+          "key": "C",
+          "text": "Guide's toolchain, script names free to change, deployment out of scope."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "The Docker/nginx pipeline is part of the 'setup' being replaced — leaving it calling `ng build` ships a broken deploy path; keeping the script names preserves AGENTS.md instructions and reviewer muscle memory."
+      }
+    },
+    {
+      "id": "example-component",
+      "round": 1,
+      "title": "Which small example",
+      "body": "The feature says to follow https://ui-sdk.dev/docs/guides/build-a-component. The guide presumably builds one concrete component. How literally should the example follow it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Follow the guide verbatim — build exactly the component it builds, rendered on the app's single page."
+        },
+        {
+          "key": "B",
+          "text": "Follow the guide's pattern but swap in portfolio-flavored content (e.g., a profile/intro card)."
+        },
+        {
+          "key": "C",
+          "text": "Setup only: verify the toolchain renders a minimal hello-world and defer the component itself."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "The guide is the feature's named reference; verbatim fidelity makes the Spec checkable line by line and review trivial, while portfolio content is a creative decision better made as its own feature."
+      }
+    },
+    {
+      "id": "page-fate",
+      "round": 1,
+      "title": "Fate of the current page and scaffold assets",
+      "body": "src/app/app.html is the stock Angular landing page (logo, pill links, social icons) and styles.less carries its design tokens. After the replacement, what does the single page look like?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delete the landing page and its styles; ship a minimal page whose only job is to mount the ui-sdk example."
+        },
+        {
+          "key": "B",
+          "text": "Keep a trimmed shell (title, one line of copy) and embed the example inside it."
+        },
+        {
+          "key": "C",
+          "text": "Keep the landing page's look and add the example as a new section."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "The landing page is placeholder, not portfolio content; a minimal host isolates the example and deletes the most dead code, while (c) contradicts a replacement."
+      }
+    },
+    {
+      "id": "tests",
+      "round": 1,
+      "title": "Test story after Angular leaves",
+      "body": "Today `ng test` runs vitest through the Angular builder and app.spec.ts is the stock starter spec — both die with Angular. What replaces them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One smoke test — the example/page renders without throwing — using vitest or the toolchain's documented equivalent."
+        },
+        {
+          "key": "B",
+          "text": "No tests this feature; the checkable outcome is a clean production build plus the visually verified rendered page."
+        },
+        {
+          "key": "C",
+          "text": "Render test plus an interaction test of the example component."
+        }
+      ],
+      "rec": {
+        "option": "A",
+        "why": "It keeps at least one outcome a test can fail ('the example renders') at the cost the 'small example' scope deserves; a build-only check can pass while the page renders nothing."
+      }
+    },
+    {
+      "id": "agent-rules",
+      "round": 1,
+      "title": "Carry-over of the repo's agent rules",
+      "body": "AGENTS.md (plus the .cursor/.gemini/.github copies) mandates Angular specifics — standalone components, signals, OnPush, NgOptimizedImage, Less — plus stack-neutral rules: strict TypeScript, no `any`, and accessibility (must pass AXE checks and WCAG AA). Once Angular is gone, the Angular mandates are dead letters. What happens to these files in this feature?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rewrite them to the new stack inside this feature, keeping strict-TS and the AXE/WCAG AA requirements unchanged."
+        },
+        {
+          "key": "B",
+          "text": "Leave them untouched this feature; the new ADR governs the stack change, and a rules rewrite is a follow-up."
+        },
+        {
+          "key": "C",
+          "text": "Minimal edit now: keep the TypeScript and accessibility sections, strike the Angular-specific sections; full rewrite later."
+        }
+      ],
+      "rec": {
+        "option": "B",
+        "why": "A faithful rewrite needs the new stack settled and read from the guide, which this feature only just establishes; the dead Angular rules mislead nothing this round, so the lean move is an ADR now and a rules rewrite as its own follow-up."
+      }
+    }
+  ]
+}
